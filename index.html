@@ -23,7 +23,6 @@
       },
     };
   </script>
-  <!-- Ortaq CSS faylı -->
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body class="min-h-screen flex flex-col bg-white text-black selection:bg-black selection:text-white">
@@ -48,7 +47,6 @@
   <header class="sticky top-0 z-30 nav-glass">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between py-3 gap-4">
-        <!-- Loqo -->
         <a href="./index.html" class="flex items-center gap-2.5 shrink-0 group">
           <svg width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="rounded-lg border border-black transition-transform group-hover:-rotate-3">
             <rect width="40" height="40" fill="#000000" />
@@ -63,7 +61,6 @@
           </div>
         </a>
 
-        <!-- Mərkəzi Ağ-Qara Menyu (Desktop) -->
         <nav class="hidden lg:flex nav-dock" aria-label="Əsas bölmələr">
           <a href="./index.html" class="nav-dock-link active">Ana Səhifə</a>
           <a href="./kino-serial/kino-serial-index.html" class="nav-dock-link">Kino &amp; Seriallar</a>
@@ -72,7 +69,6 @@
           <a href="./gorus/gorus-index.html" class="nav-dock-link">Görüşlər</a>
         </nav>
 
-        <!-- Sağ tərəf: Giriş / Yeni Mövzu -->
         <div class="flex items-center gap-2 shrink-0">
           <button
             type="button"
@@ -96,7 +92,6 @@
         </div>
       </div>
 
-      <!-- Mobil / Planşet üçün üfüqi sürüşdürülən menyu -->
       <nav class="lg:hidden flex items-center gap-2 overflow-x-auto pb-2.5 pt-1 border-t border-neutral-200" aria-label="Mobil menyu">
         <a href="./index.html" class="nav-dock-link active">Ana Səhifə</a>
         <a href="./kino-serial/kino-serial-index.html" class="nav-dock-link">Kino &amp; Seriallar</a>
@@ -107,9 +102,7 @@
     </div>
   </header>
 
-  <!-- Əsas Kontent -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
-    <!-- Qara Kontrastlı "Hero Spotlight" Zolağı -->
     <section class="hero-spotlight hero-grid-bg p-6 sm:p-10 mb-8 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
       <div class="max-w-2xl">
         <div class="inline-flex items-center gap-2 border border-white/30 rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] mb-4">
@@ -133,7 +126,6 @@
       </div>
     </section>
 
-    <!-- Axtarış və Spoyler Rejimi -->
     <section class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <input
         id="searchInput"
@@ -154,12 +146,10 @@
       </div>
     </section>
 
-    <!-- Grid: Mövzular + Yan Panel -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
       <section id="threadList" class="lg:col-span-8 space-y-4" aria-label="Forum mövzuları"></section>
 
       <aside class="lg:col-span-4 space-y-6">
-        <!-- İcma Statistikası (Sərt Ağ-Qara Kart) -->
         <div class="hairline p-5">
           <div class="text-[10px] font-black uppercase tracking-[0.2em] text-neutral-500 mb-1">Canlı Göstəricilər</div>
           <h3 class="text-lg font-black mb-4">İcma Statistikası</h3>
@@ -179,7 +169,6 @@
           </dl>
         </div>
 
-        <!-- Qısa Qaydalar -->
         <div class="hairline p-5 bg-neutral-50">
           <h3 class="text-xs font-black uppercase tracking-[0.18em] border-b-2 border-black pb-2 mb-3">İcma Qaydaları</h3>
           <ul class="space-y-2.5 text-xs text-neutral-800 leading-relaxed font-medium">
@@ -214,7 +203,7 @@
         <button type="button" id="authTabRegister" onclick="switchAuthTab('register')" class="forum-btn py-2 text-xs font-bold uppercase">Qeydiyyat</button>
       </div>
       <form id="loginForm" class="space-y-3">
-        <input id="loginEmail" type="text" required placeholder="E-poçt və ya @nik" class="w-full px-3.5 py-2.5 text-sm border border-black rounded-lg focus:outline-none focus:ring-2 focus:ring-black/20" />
+        <input id="loginEmail" type="email" required placeholder="E-poçt" class="w-full px-3.5 py-2.5 text-sm border border-black rounded-lg focus:outline-none focus:ring-2 focus:ring-black/20" />
         <input id="loginPassword" type="password" required placeholder="Şifrə" class="w-full px-3.5 py-2.5 text-sm border border-black rounded-lg focus:outline-none focus:ring-2 focus:ring-black/20" />
         <button type="submit" class="w-full py-2.5 bg-black text-white rounded-full text-xs font-black uppercase tracking-wider">Daxil ol</button>
       </form>
@@ -287,7 +276,7 @@
       }
     ];
 
-    let state = { threads: SEED_THREADS, votedIds: [], search: '', spoilerMode: true, users: [], currentUser: null };
+    let state = { threads: SEED_THREADS, votedIds: [], search: '', spoilerMode: true, currentUser: null };
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) state = { ...state, ...JSON.parse(saved) };
@@ -387,27 +376,32 @@
       }
     }
 
-    function logoutUser() { state.currentUser = null; persist(); renderAuthUI(); showToast('Çıxış edildi.'); }
+    function logoutUser() {
+      if (window.firebaseLogout) window.firebaseLogout();
+      state.currentUser = null;
+      persist();
+      renderAuthUI();
+      showToast('Çıxış edildi.');
+    }
 
     document.getElementById('registerForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      const raw = document.getElementById('regUsername').value.trim();
-      const username = raw.startsWith('@') ? raw : `@${raw}`;
-      const email = document.getElementById('regEmail').value.trim().toLowerCase();
-      const password = document.getElementById('regPassword').value;
-      state.users.push({ username, email, password });
-      state.currentUser = { username, email };
-      persist(); e.target.reset(); closeAuthModal(); renderAuthUI(); showToast(`Xoş gəldin, ${username}!`);
+      if (window.firebaseRegister) {
+        const raw = document.getElementById('regUsername').value.trim();
+        const username = raw.startsWith('@') ? raw : `@${raw}`;
+        const email = document.getElementById('regEmail').value.trim().toLowerCase();
+        const password = document.getElementById('regPassword').value;
+        window.firebaseRegister(username, email, password, e.target);
+      }
     });
 
     document.getElementById('loginForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      const id = document.getElementById('loginEmail').value.trim().toLowerCase();
-      const pw = document.getElementById('loginPassword').value;
-      const u = state.users.find((x) => (x.email === id || x.username.toLowerCase() === id) && x.password === pw);
-      if (!u) return showToast('Məlumatlar yanlışdır.');
-      state.currentUser = { username: u.username, email: u.email };
-      persist(); e.target.reset(); closeAuthModal(); renderAuthUI(); showToast(`Xoş gəldin, ${u.username}!`);
+      if (window.firebaseLogin) {
+        const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+        const password = document.getElementById('loginPassword').value;
+        window.firebaseLogin(email, password, e.target);
+      }
     });
 
     document.getElementById('composerForm').addEventListener('submit', (e) => {
@@ -433,6 +427,76 @@
     renderAuthUI();
     renderThreads();
     renderStats();
+  </script>
+
+  <!-- Firebase Authentication -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import {
+      getAuth,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged,
+      updateProfile
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCyipZgrJJWpcpXOtuYfVhfOO9NSIdtB9g",
+      authDomain: "theplotaz.firebaseapp.com",
+      databaseURL: "https://theplotaz-default-rtdb.firebaseio.com",
+      projectId: "theplotaz",
+      storageBucket: "theplotaz.firebasestorage.app",
+      messagingSenderId: "925253027384",
+      appId: "1:925253027384:web:af326875f6c91ecd46c8cd",
+      measurementId: "G-59ZV42RZMF"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        const username = user.displayName || ('@' + user.email.split('@')[0]);
+        state.currentUser = { uid: user.uid, username, email: user.email };
+      } else {
+        state.currentUser = null;
+      }
+      persist();
+      renderAuthUI();
+    });
+
+    window.firebaseRegister = async (username, email, password, form) => {
+      try {
+        const cred = await createUserWithEmailAndPassword(auth, email, password);
+        await updateProfile(cred.user, { displayName: username });
+        state.currentUser = { uid: cred.user.uid, username, email };
+        persist();
+        form.reset();
+        closeAuthModal();
+        renderAuthUI();
+        showToast(`Xoş gəldin, ${username}!`);
+      } catch (err) {
+        showToast('Xəta: ' + (err.code === 'auth/email-already-in-use' ? 'Bu e-poçt artıq qeydiyyatdadır.' : err.message));
+      }
+    };
+
+    window.firebaseLogin = async (email, password, form) => {
+      try {
+        const cred = await signInWithEmailAndPassword(auth, email, password);
+        const username = cred.user.displayName || ('@' + cred.user.email.split('@')[0]);
+        state.currentUser = { uid: cred.user.uid, username, email: cred.user.email };
+        persist();
+        form.reset();
+        closeAuthModal();
+        renderAuthUI();
+        showToast(`Xoş gəldin, ${username}!`);
+      } catch (err) {
+        showToast('E-poçt və ya şifrə yanlışdır.');
+      }
+    };
+
+    window.firebaseLogout = () => signOut(auth);
   </script>
 </body>
 </html>
