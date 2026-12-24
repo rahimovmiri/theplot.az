@@ -31,40 +31,40 @@
     }
 
     html, body {
-      background-color: var(--bg);
-      color: var(--ink);
-      font-family: 'Inter', system-ui, sans-serif;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-
-    /* Ağ-qara redaksiya estetikası: sərt haşiyələr, sıfır gradient */
+    /* Daha yüngül, müasir redaksiya estetikası */
     .hairline {
-      border: 1px solid #000000;
+      border: 1px solid #e5e5e5;
+      border-radius: 12px;
+      background-color: #ffffff;
     }
 
     .forum-btn {
-      border: 1px solid #000000;
+      border: 1px solid #d4d4d4;
+      border-radius: 9999px;
       background-color: #ffffff;
-      color: #000000;
-      transition: background-color 120ms ease, color 120ms ease;
+      color: #171717;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
     }
 
     .forum-btn:hover,
     .forum-btn.active {
-      background-color: #000000;
+      background-color: #111111;
+      border-color: #111111;
       color: #ffffff;
     }
 
     .thread-row {
-      border: 1px solid #000000;
+      border: none;
+      border-bottom: 1px solid #e5e5e5;
+      border-radius: 0;
       background-color: #ffffff;
-      transition: transform 120ms ease, box-shadow 120ms ease;
+      transition: background-color 140ms ease;
     }
 
     .thread-row:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: 4px 4px 0px #000000;
+      background-color: #fafafa;
+      transform: none;
+      box-shadow: none;
     }
 
     .spoiler-blur {
@@ -159,14 +159,14 @@
     <!-- Redaksiya Başlığı -->
     <section class="border-b border-black pb-5 mb-6 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
       <div>
-        <p class="text-[11px] uppercase tracking-[0.2em] text-neutral-600 mb-1.5">
+        <p id="pageEyebrow" class="text-[11px] uppercase tracking-[0.2em] text-neutral-600 mb-1.5">
           Azərbaycan Kino &amp; Ədəbiyyat Müzakirə Məkanı
         </p>
-        <h1 class="text-3xl sm:text-4xl font-black tracking-tight leading-none">
+        <h1 id="pageTitle" class="text-3xl sm:text-4xl font-black tracking-tight leading-none">
           Forum Lenti
         </h1>
       </div>
-      <p class="font-serif text-base text-neutral-800 max-w-xl leading-snug">
+      <p id="pageSubtitle" class="font-serif text-base text-neutral-800 max-w-xl leading-snug">
         Adaptasiyalar, Bakı kinoteatr seansları, komiks nəzəriyyələri və oxu qeydləri üzrə açıq mövzular.
       </p>
     </section>
@@ -174,14 +174,11 @@
     <!-- Kateqoriya Tabları -->
     <section aria-label="Kateqoriya filtrləri" class="mb-4">
       <div id="categoryTabs" class="flex flex-wrap gap-2">
-        <button type="button" data-cat="Hamısı" class="cat-tab forum-btn active px-3.5 py-2 text-xs font-bold uppercase tracking-wider">Hamısı</button>
-        <button type="button" data-cat="Kino & Prokat (Bakı)" class="cat-tab forum-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider">Kino &amp; Prokat (Bakı)</button>
-        <button type="button" data-cat="Kitablar" class="cat-tab forum-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider">Kitablar</button>
-        <button type="button" data-cat="Adaptasiyalar" class="cat-tab forum-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider">Adaptasiyalar</button>
-        <button type="button" data-cat="Komiks & Lore" class="cat-tab forum-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider">Komiks &amp; Lore</button>
-        <button type="button" data-cat="Səs & Müzakirə" class="cat-tab forum-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider">Səs &amp; Müzakirə</button>
-        <button type="button" data-cat="Ekran Paylaşımı" data-view="watchparty" class="cat-tab forum-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider">Ekran Paylaşımı</button>
-        <button type="button" data-cat="Görüş & Toplantı" data-view="meetups" class="cat-tab forum-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider">Görüş &amp; Toplantı</button>
+        <a href="./index.html" class="forum-btn active px-3.5 py-2 text-xs font-bold uppercase tracking-wider inline-flex items-center">Hamısı</a>
+        <a href="./kino-serial/kino-serial-index.html" class="forum-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider inline-flex items-center">Kino &amp; Seriallar</a>
+        <a href="./kitab-komiks/kitab-index.html" class="forum-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider inline-flex items-center">Kitab &amp; Komiks</a>
+        <a href="./screenshare/screenshare-index.html" class="forum-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider inline-flex items-center">Ekran Paylaşımı</a>
+        <a href="./gorus/gorus-index.html" class="forum-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider inline-flex items-center">Görüşlər</a>
       </div>
     </section>
 
@@ -224,14 +221,14 @@
     </section>
 
     <!-- Grid: Mövzu Siyahısı + Yan Panel -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    <div id="contentGrid" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
       <!-- Mövzu Siyahısı -->
       <section id="threadList" class="lg:col-span-8 space-y-4" aria-label="Forum mövzuları">
         <!-- JS ilə doldurulur -->
       </section>
 
       <!-- Ekran Paylaşımı Otağı (Watch Party Studio) -->
-      <section id="watchPartyView" class="lg:col-span-8 hidden space-y-5" aria-label="Ekran paylaşımı otağı">
+      <section id="watchPartyView" class="lg:col-span-12 hidden space-y-5" aria-label="Ekran paylaşımı otağı">
         <div class="hairline p-5 bg-white">
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-black pb-4 mb-4">
             <div>
@@ -349,56 +346,37 @@
       </section>
 
       <!-- Görüş & Toplantı Elanları (Meetup Board) -->
-      <section id="meetupsView" class="lg:col-span-8 hidden space-y-5" aria-label="Görüş və toplantı elanları">
+      <section id="meetupsView" class="lg:col-span-12 hidden space-y-5" aria-label="Görüş və toplantı elanları">
         <div class="hairline p-5 bg-white">
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-black pb-4 mb-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-neutral-200 pb-4 mb-5">
             <div>
               <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-neutral-500">Offline İcma</div>
               <h2 class="text-2xl font-black tracking-tight">Görüş &amp; Toplantı Elanları</h2>
             </div>
-            <div class="flex flex-wrap gap-1.5">
-              <button type="button" data-mfilter="Hamısı" class="meetup-filter forum-btn active px-3 py-1.5 text-xs font-bold uppercase">Hamısı</button>
-              <button type="button" data-mfilter="Film İzləmə" class="meetup-filter forum-btn px-3 py-1.5 text-xs font-bold uppercase">Film İzləmə</button>
-              <button type="button" data-mfilter="Kitab Oxuma" class="meetup-filter forum-btn px-3 py-1.5 text-xs font-bold uppercase">Kitab Oxuma</button>
-              <button type="button" data-mfilter="Hər İkisi" class="meetup-filter forum-btn px-3 py-1.5 text-xs font-bold uppercase">Hər İkisi</button>
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-mfilter="Hamısı" class="meetup-filter forum-btn active px-3 py-1.5 text-xs font-bold uppercase">Hamısı</button>
+                <button type="button" data-mfilter="Film İzləmə" class="meetup-filter forum-btn px-3 py-1.5 text-xs font-bold uppercase">Film İzləmə</button>
+                <button type="button" data-mfilter="Kitab Oxuma" class="meetup-filter forum-btn px-3 py-1.5 text-xs font-bold uppercase">Kitab Oxuma</button>
+                <button type="button" data-mfilter="Hər İkisi" class="meetup-filter forum-btn px-3 py-1.5 text-xs font-bold uppercase">Hər İkisi</button>
+              </div>
+              <button
+                type="button"
+                onclick="openMeetupModal()"
+                class="px-4 py-2 bg-black text-white rounded-full text-xs font-bold uppercase tracking-wider hover:bg-neutral-800 transition-colors"
+              >
+                + Yeni görüş
+              </button>
             </div>
           </div>
 
-          <!-- Yeni Toplantı Elanı Formu -->
-          <form id="meetupForm" class="border border-black p-4 bg-neutral-50 space-y-3 mb-6">
-            <div class="text-xs font-black uppercase tracking-[0.18em]">Yeni görüş elanı yarat</div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <input id="meetupTitle" type="text" required placeholder="Başlıq (məs: Bazar günü kitab klubu)" class="px-3 py-2 text-sm border border-black bg-white focus:outline-none" />
-              <select id="meetupFormat" class="px-3 py-2 text-sm border border-black bg-white focus:outline-none">
-                <option value="Film İzləmə">Film İzləmə</option>
-                <option value="Kitab Oxuma">Kitab Oxuma</option>
-                <option value="Hər İkisi">Hər İkisi</option>
-              </select>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <input id="meetupLocation" type="text" required placeholder="Məkan (məs: Bakı, Nəsimi / Park Bulvar)" class="px-3 py-2 text-sm border border-black bg-white focus:outline-none" />
-              <input id="meetupDate" type="date" required class="px-3 py-2 text-sm border border-black bg-white focus:outline-none" />
-              <input id="meetupTime" type="time" required class="px-3 py-2 text-sm border border-black bg-white focus:outline-none" />
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <input id="meetupCapacity" type="number" min="2" max="200" value="15" required placeholder="Tutum" class="px-3 py-2 text-sm border border-black bg-white focus:outline-none" />
-              <input id="meetupHost" type="text" placeholder="Təşkilatçı (məs: @theplot_baku)" class="px-3 py-2 text-sm border border-black bg-white focus:outline-none" />
-            </div>
-            <textarea id="meetupNotes" rows="2" placeholder="Qısa qeyd: hansı film, hansı fəsil və ya zal..." class="w-full px-3 py-2 text-sm border border-black bg-white focus:outline-none"></textarea>
-            <div class="flex justify-end">
-              <button type="submit" class="px-4 py-2 bg-black text-white border border-black text-xs font-bold uppercase tracking-wider hover:bg-neutral-800">
-                Elanı dərc et
-              </button>
-            </div>
-          </form>
-
           <!-- Toplantı Kartları -->
-          <div id="meetupList" class="space-y-4"></div>
+          <div id="meetupList" class="divide-y divide-neutral-200"></div>
         </div>
       </section>
 
       <!-- Yan Panel -->
-      <aside class="lg:col-span-4 space-y-6">
+      <aside id="forumSidebar" class="lg:col-span-4 space-y-6">
         <!-- Həftənin Seçimi Sorğusu -->
         <div class="hairline p-5 bg-white">
           <div class="flex items-center justify-between border-b border-black pb-3 mb-3">
@@ -621,11 +599,9 @@
           <div>
             <label for="newCategory" class="block text-xs font-bold uppercase tracking-wider mb-1">Kateqoriya *</label>
             <select id="newCategory" class="w-full px-3 py-2.5 text-sm border border-black bg-white focus:outline-none">
-              <option value="Kino & Prokat (Bakı)">Kino &amp; Prokat (Bakı)</option>
+              <option value="Kino & Seriallar">Kino &amp; Seriallar</option>
               <option value="Kitablar">Kitablar</option>
-              <option value="Adaptasiyalar">Adaptasiyalar</option>
               <option value="Komiks & Lore">Komiks &amp; Lore</option>
-              <option value="Səs & Müzakirə">Səs &amp; Müzakirə</option>
             </select>
           </div>
           <div>
@@ -693,82 +669,109 @@
     aria-live="polite"
   ></div>
 
+  <!-- Yeni Görüş Yarat Modalı (Pop-up) -->
+  <div
+    id="meetupModalBackdrop"
+    class="fixed inset-0 z-50 backdrop-ink hidden items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="meetupModalTitle"
+  >
+    <div class="w-full max-w-xl bg-white rounded-xl border border-neutral-200 p-6 sm:p-7 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-neutral-200 pb-3 mb-5">
+        <div>
+          <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-neutral-500">Offline İcma</div>
+          <h2 id="meetupModalTitle" class="text-xl font-black tracking-tight">Yeni görüş elanı yarat</h2>
+        </div>
+        <button
+          type="button"
+          onclick="closeMeetupModal()"
+          class="forum-btn px-3 py-1.5 text-xs font-bold uppercase tracking-wider"
+        >
+          Bağla ✕
+        </button>
+      </div>
+
+      <form id="meetupForm" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input id="meetupTitle" type="text" required placeholder="Başlıq (məs: Bazar günü kitab klubu)" class="px-3.5 py-2.5 text-sm border border-neutral-300 rounded-lg bg-white focus:outline-none focus:border-black" />
+          <select id="meetupFormat" class="px-3 py-2.5 text-sm border border-neutral-300 rounded-lg bg-white focus:outline-none focus:border-black">
+            <option value="Film İzləmə">Film İzləmə</option>
+            <option value="Kitab Oxuma">Kitab Oxuma</option>
+            <option value="Hər İkisi">Hər İkisi</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <input id="meetupLocation" type="text" required placeholder="Məkan (məs: Bakı, Nəsimi)" class="px-3.5 py-2.5 text-sm border border-neutral-300 rounded-lg bg-white focus:outline-none focus:border-black" />
+          <input id="meetupDate" type="date" required class="px-3 py-2.5 text-sm border border-neutral-300 rounded-lg bg-white focus:outline-none focus:border-black" />
+          <input id="meetupTime" type="time" required class="px-3 py-2.5 text-sm border border-neutral-300 rounded-lg bg-white focus:outline-none focus:border-black" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input id="meetupCapacity" type="number" min="2" max="200" value="15" required placeholder="Tutum" class="px-3.5 py-2.5 text-sm border border-neutral-300 rounded-lg bg-white focus:outline-none focus:border-black" />
+          <input id="meetupHost" type="text" placeholder="Təşkilatçı (məs: @theplot_baku)" class="px-3.5 py-2.5 text-sm border border-neutral-300 rounded-lg bg-white focus:outline-none focus:border-black" />
+        </div>
+        <textarea id="meetupNotes" rows="3" placeholder="Qısa qeyd: hansı film, hansı fəsil və ya zal..." class="w-full px-3.5 py-2.5 text-sm border border-neutral-300 rounded-lg bg-white focus:outline-none focus:border-black"></textarea>
+        <div class="pt-3 border-t border-neutral-200 flex justify-end gap-2">
+          <button type="button" onclick="closeMeetupModal()" class="forum-btn px-4 py-2 text-xs font-bold uppercase tracking-wider">
+            Ləğv et
+          </button>
+          <button type="submit" class="px-5 py-2 bg-black text-white rounded-full text-xs font-bold uppercase tracking-wider hover:bg-neutral-800">
+            Elanı dərc et
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script>
-    const STORAGE_KEYS = {
-      threads: 'theplot_forum_threads_v1',
-      votes: 'theplot_forum_votes_v1',
-      pollVotes: 'theplot_forum_poll_v1',
-      pollChoice: 'theplot_forum_poll_choice_v1',
-      spoilerMode: 'theplot_forum_spoiler_mode_v1',
-      rooms: 'theplot_forum_rooms_v1',
-      meetups: 'theplot_forum_meetups_v1',
-      rsvps: 'theplot_forum_rsvps_v1'
-    };
+    const STORAGE_KEY = 'theplotaz_forum_state_v1';
 
     const SEED_THREADS = [
       {
         id: 't-1',
         pinned: true,
-        category: 'Adaptasiyalar',
-        title: 'Harry Potter serialı: 8 bölümlük format kitaba nə qədər sadiq qalacaq?',
-        author: '@redaksiya_plot',
+        category: 'Kino & Seriallar',
+        title: 'Dune: Part Two — Bakı IMAX təəssüratları və kitabla fərqlər',
+        author: '@tariyel_kino',
         time: '2 saat əvvəl',
-        tags: ['harry-potter', 'serial', 'adaptasiya'],
-        spoiler: false,
-        votes: 42,
-        body: 'İlk mövsümün 8 bölüm olması kitabın kiçik detallarına, Peeves və Hogwarts gündəliyinə yer ayırmaq üçün böyük şansdır. Sizcə ən vacib hansı səhnə mütləq saxlanmalıdır?',
+        tags: ['dune', 'imax', 'adaptasiya'],
+        spoiler: true,
+        votes: 24,
+        body: 'Denis Villeneuve bəzi əsas monoloqları çıxarsa da, vizual ritm və səs dizaynı əla işləyir. Çani obrazının sonu kitabdakından fərqli qurulub — bu dəyişiklik sizin üçün işlədimi?',
         replies: [
           {
             id: 'r-1',
-            parentId: null,
-            author: '@kamran_oxur',
+            author: '@nigar_oxuyur',
             time: '1 saat əvvəl',
             spoiler: false,
-            text: 'Peeves və Ölüm Günü qonaqlığı filmlərdə yox idi, serialda olsa atmosfer tamam dəyişər.'
-          },
-          {
-            id: 'r-2',
-            parentId: 'r-1',
-            author: '@leyla_kino',
-            time: '45 dəq əvvəl',
-            spoiler: false,
-            text: 'Tam razıyam, xüsusilə də dərs səhnələrinin yavaş ritmi kitab hissini verir.'
+            text: 'Məncə film üçün bu dəyişiklik daha dramatik oldu, çünki növbəti hissəyə güclü körpü yaradır.'
           }
         ]
       },
       {
         id: 't-2',
         pinned: false,
-        category: 'Kino & Prokat (Bakı)',
-        title: 'Bu həftə Bakı kinoteatrlarında hansı filmə getməyə dəyər?',
-        author: '@afisha_az',
+        category: 'Kitablar',
+        title: 'Bu həftə hansı kitabı oxuyursunuz? (Açıq qeyd dəftəri)',
+        author: '@leyla_reads',
         time: '5 saat əvvəl',
-        tags: ['bakı', 'prokat', 'seans'],
+        tags: ['oxu', 'tövsiyə', 'icma'],
         spoiler: false,
-        votes: 28,
-        body: '28 Mall, Park Bulvar və Deniz Mall seanslarını müqayisə edək. Orijinal səs + altyazı olan hansı seansı tövsiyə edirsiniz?',
-        replies: [
-          {
-            id: 'r-3',
-            parentId: null,
-            author: '@aydan_kadr',
-            time: '3 saat əvvəl',
-            spoiler: false,
-            text: 'Axşam 21:00-dan sonra olan IMAX seansları həm sakit olur, həm də səs balansı əladır.'
-          }
-        ]
+        votes: 18,
+        body: 'Hazırda "Dəli Kür"ə yenidən qayıtmışam, paralel olaraq da qısa hekayələr oxuyuram. Sizin masanızda nə var?',
+        replies: []
       },
       {
         id: 't-3',
         pinned: false,
-        category: 'Kitablar',
-        title: 'Dune Messiah haqqında spoylerli müzakirə: son fəsildəki dönüş',
-        author: '@sehfeler',
-        time: 'Dünən',
-        tags: ['dune', 'sci-fi', 'roman'],
-        spoiler: true,
-        votes: 35,
-        body: 'Paul-un qərarı və romanın finalındakı faciəvi balans ekranlaşdırılarkən rejissor hansı risklərlə üzləşəcək? Bu mövzuda açıq spoyler var.',
+        category: 'Komiks & Lore',
+        title: 'Watchmen komiksində saat simvolizmi və kadr keçidləri',
+        author: '@murad_panel',
+        time: '1 gün əvvəl',
+        tags: ['komiks', 'watchmen', 'analiz'],
+        spoiler: false,
+        votes: 15,
+        body: 'Alan Moore və Dave Gibbons-un 9 panelli şəbəkəsi hər səhifədə təkrarlanan simmetriya yaradır. Ən sevdiyiniz panel hansıdır?',
         replies: []
       }
     ];
@@ -776,19 +779,10 @@
     const SEED_ROOMS = [
       {
         code: 'PLOT-BAKU',
-        title: 'Gecə Seansı: Kino Arxivi',
-        host: '@redaksiya_plot',
+        title: 'Axşam Kinoklubu',
+        host: '@theplot_baku',
         messages: [
-          { author: '@kamran_oxur', time: '20:05', text: 'Hamı hazırdır? İlk 10 dəqiqə səs yoxlamasıdır.' },
-          { author: '@leyla_kino', time: '20:07', text: 'Kadr balansı əladır, davam edək.' }
-        ]
-      },
-      {
-        code: 'KITAB-KLUB',
-        title: 'Adaptasiya Müqayisəsi Otağı',
-        host: '@sehfeler',
-        messages: [
-          { author: '@aydan_kadr', time: '21:10', text: 'Romanın 3-cü fəslindəki dialoqu xatırlayan varmı?' }
+          { author: 'sistem', time: '20:00', text: 'PLOT-BAKU otağı hazırdır. Ekranı paylaşa və ya demo yayımı başlada bilərsiniz.' }
         ]
       }
     ];
@@ -796,89 +790,71 @@
     const SEED_MEETUPS = [
       {
         id: 'm-1',
-        title: 'Şənbə axşamı: Klasik noir və espresso',
-        format: 'Film İzləmə',
-        location: 'Bakı, Nəsimi / 28 Mall yaxınlığı',
-        date: '2026-12-26',
-        time: '19:30',
-        capacity: 16,
-        attendees: 11,
-        host: '@afisha_az',
-        notes: 'Qısa müzakirə və səs-küyə açıq olmayan zal seçimi.'
+        title: 'Bazar günü kitab klubu və müzakirə',
+        format: 'Kitab Oxuma',
+        location: 'Bakı, Nəsimi — Ədəbiyyat Kafesi',
+        date: '2026-12-27',
+        time: '15:00',
+        capacity: 15,
+        attendees: 6,
+        host: '@theplot_baku',
+        notes: 'Hər kəs bu ay oxuduğu bir kitabdan ən sevdiyi səhifəni gətirsin.'
       },
       {
         id: 'm-2',
-        title: 'Bazar səhəri: Roman fəsilləri və qeydlər',
-        format: 'Kitab Oxuma',
-        location: 'Bakı, Səbail / Kitab evi',
-        date: '2026-12-27',
-        time: '12:00',
-        capacity: 12,
-        attendees: 8,
-        host: '@sehfeler',
-        notes: 'Hər kəs sevdiyi 1 səhifəlik sitatı gətirsin.'
-      },
-      {
-        id: 'm-3',
-        title: 'Park Bulvar: Kitabdan ekrana gecəsi',
-        format: 'Hər İkisi',
-        location: 'Bakı, Park Bulvar',
+        title: 'Axşam film izləmə: Klassik Sci-Fi',
+        format: 'Film İzləmə',
+        location: 'Bakı, İçərişəhər — Kiçik Zal',
         date: '2026-12-29',
-        time: '18:30',
+        time: '19:30',
         capacity: 20,
-        attendees: 14,
-        host: '@redaksiya_plot',
-        notes: 'Əvvəl 30 dəqiqə oxu müzakirəsi, sonra treyler/seans planı.'
+        attendees: 9,
+        host: '@tariyel_kino',
+        notes: 'Nümayişdən sonra 30 dəqiqəlik açıq müzakirə olacaq.'
       }
     ];
 
-    function safeLoad(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch (e) {
-        return fallback;
-      }
-    }
+    const POLL_OPTIONS = [
+      { key: 'cinema', label: 'Kinoteatrda film izləmə' },
+      { key: 'bookclub', label: 'Kitab klubu & çay' },
+      { key: 'watchparty', label: 'Onlayn ekran paylaşımı' }
+    ];
 
-    function safeSave(key, value) {
-      try {
-        localStorage.setItem(key, JSON.stringify(value));
-      } catch (e) {}
-    }
-
-    let state = {
-      threads: safeLoad(STORAGE_KEYS.threads, SEED_THREADS),
-      votedIds: safeLoad(STORAGE_KEYS.votes, []),
+    const defaultState = {
+      threads: JSON.parse(JSON.stringify(SEED_THREADS)),
+      votedIds: [],
       category: 'Hamısı',
-      sort: 'newest',
       search: '',
-      spoilerMode: safeLoad(STORAGE_KEYS.spoilerMode, true),
-      pollVotes: safeLoad(STORAGE_KEYS.pollVotes, { books: 16, cinema: 22, both: 31 }),
-      pollChoice: localStorage.getItem(STORAGE_KEYS.pollChoice) || null,
+      sort: 'newest',
+      spoilerMode: true,
       activeThreadId: null,
       drawerSpoilerOpen: false,
-      view: 'forum',
-      rooms: safeLoad(STORAGE_KEYS.rooms, SEED_ROOMS),
+      pollVotes: { cinema: 14, bookclub: 19, watchparty: 9 },
+      pollChoice: null,
+      rooms: JSON.parse(JSON.stringify(SEED_ROOMS)),
       activeRoomCode: 'PLOT-BAKU',
-      meetups: safeLoad(STORAGE_KEYS.meetups, SEED_MEETUPS),
-      rsvps: safeLoad(STORAGE_KEYS.rsvps, []),
-      meetupFilter: 'Hamısı'
+      meetups: JSON.parse(JSON.stringify(SEED_MEETUPS)),
+      meetupFilter: 'Hamısı',
+      rsvps: []
     };
 
-    function persistAll() {
-      safeSave(STORAGE_KEYS.threads, state.threads);
-      safeSave(STORAGE_KEYS.votes, state.votedIds);
-      safeSave(STORAGE_KEYS.pollVotes, state.pollVotes);
-      safeSave(STORAGE_KEYS.spoilerMode, state.spoilerMode);
-      safeSave(STORAGE_KEYS.rooms, state.rooms);
-      safeSave(STORAGE_KEYS.meetups, state.meetups);
-      safeSave(STORAGE_KEYS.rsvps, state.rsvps);
-      if (state.pollChoice) {
-        try {
-          localStorage.setItem(STORAGE_KEYS.pollChoice, state.pollChoice);
-        } catch (e) {}
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(defaultState));
+        const parsed = JSON.parse(raw);
+        return { ...JSON.parse(JSON.stringify(defaultState)), ...parsed };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(defaultState));
       }
+    }
+
+    let state = loadState();
+
+    function persistAll() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
     }
 
     function escapeHtml(str) {
@@ -891,45 +867,80 @@
     }
 
     let toastTimer = null;
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      if (!toast) return;
-      toast.textContent = message;
-      toast.classList.add('show');
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
     }
 
     function renderStats() {
-      const totalThreads = state.threads.length;
-      const totalReplies = state.threads.reduce((sum, t) => sum + (t.replies ? t.replies.length : 0), 0);
-      const totalVotes = state.threads.reduce((sum, t) => sum + (t.votes || 0), 0);
-      document.getElementById('statThreads').textContent = totalThreads;
+      const totalReplies = state.threads.reduce((acc, t) => acc + (t.replies ? t.replies.length : 0), 0);
+      const totalVotes = state.threads.reduce((acc, t) => acc + (t.votes || 0), 0);
+      document.getElementById('statThreads').textContent = state.threads.length;
       document.getElementById('statReplies').textContent = totalReplies;
       document.getElementById('statVotes').textContent = totalVotes;
     }
 
+    function setActiveView(view, category = null, updateHash = true) {
+      const threadList = document.getElementById('threadList');
+      const forumSidebar = document.getElementById('forumSidebar');
+      const forumToolbar = document.getElementById('forumToolbar');
+      const watchPartyView = document.getElementById('watchPartyView');
+      const meetupsView = document.getElementById('meetupsView');
+
+      const isForum = view === 'forum';
+      threadList.classList.toggle('hidden', !isForum);
+      forumSidebar.classList.toggle('hidden', !isForum);
+      forumToolbar.classList.toggle('hidden', !isForum);
+      watchPartyView.classList.toggle('hidden', view !== 'watchparty');
+      meetupsView.classList.toggle('hidden', view !== 'meetups');
+
+      const eyebrow = document.getElementById('pageEyebrow');
+      const title = document.getElementById('pageTitle');
+      const subtitle = document.getElementById('pageSubtitle');
+
+      if (view === 'watchparty') {
+        eyebrow.textContent = 'Watch Party Studio';
+        title.textContent = 'Ekran Paylaşımı Otağı';
+        subtitle.textContent = 'Birlikdə film izləmək, kadrları müzakirə etmək və canlı otaq çatında yazışmaq üçün məkan.';
+        if (updateHash) window.location.hash = 'watchparty';
+      } else if (view === 'meetups') {
+        eyebrow.textContent = 'Offline İcma';
+        title.textContent = 'Görüşlər';
+        subtitle.textContent = 'Bakıda kino seansları, kitab klubları və icma toplantıları.';
+        if (updateHash) window.location.hash = 'meetups';
+      } else {
+        if (category) state.category = category;
+        eyebrow.textContent = 'Azərbaycan Kino & Ədəbiyyat Müzakirə Məkanı';
+        title.textContent = state.category === 'Hamısı' ? 'Forum Lenti' : state.category;
+        subtitle.textContent = 'Adaptasiyalar, Bakı kinoteatr seansları, komiks nəzəriyyələri və oxu qeydləri üzrə açıq mövzular.';
+        if (updateHash) window.location.hash = 'forum';
+        renderThreads();
+      }
+    }
+
     function renderPoll() {
       const container = document.getElementById('pollContainer');
-      const totalBadge = document.getElementById('pollTotalBadge');
-      const options = [
-        { key: 'books', label: 'Kitab oxumaq' },
-        { key: 'cinema', label: 'Kino izləmək' },
-        { key: 'both', label: 'Hər ikisi (adaptasiyalar)' }
-      ];
-      const total = Object.values(state.pollVotes).reduce((a, b) => a + b, 0);
-      totalBadge.textContent = `${total} səs`;
+      const total = POLL_OPTIONS.reduce((acc, o) => acc + (state.pollVotes[o.key] || 0), 0);
+      document.getElementById('pollTotalBadge').textContent = `${total} səs`;
 
-      container.innerHTML = options
+      container.innerHTML = POLL_OPTIONS
         .map((opt) => {
           const count = state.pollVotes[opt.key] || 0;
-          const pct = total ? Math.round((count / total) * 100) : 0;
+          const pct = total > 0 ? Math.round((count / total) * 100) : 0;
           const selected = state.pollChoice === opt.key;
           return `
-            <button type="button" onclick="votePoll('${opt.key}')" class="w-full text-left border border-black p-2.5 transition-colors ${selected ? 'bg-black text-white' : 'bg-white hover:bg-neutral-50'}">
-              <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+            <button
+              type="button"
+              onclick="votePoll('${opt.key}')"
+              class="w-full text-left p-2.5 border ${selected ? 'bg-black text-white border-black' : 'bg-white text-black border-neutral-300 hover:border-black'} rounded-lg transition-colors"
+            >
+              <div class="flex justify-between text-xs font-semibold mb-1.5">
                 <span>${escapeHtml(opt.label)}</span>
-                <span class="font-mono">${pct}% (${count})</span>
+                <span class="font-mono">${pct}%</span>
               </div>
               <div class="w-full h-1.5 border ${selected ? 'border-white' : 'border-black'}">
                 <div class="h-full ${selected ? 'bg-white' : 'bg-black'}" style="width:${pct}%"></div>
@@ -1178,99 +1189,16 @@
       backdrop.classList.remove('flex');
     }
 
-    document.getElementById('replyForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const t = state.threads.find((item) => item.id === state.activeThreadId);
-      if (!t) return;
-      const text = document.getElementById('replyText').value.trim();
-      if (!text) return;
-      const authorRaw = (document.getElementById('replyAuthor').value || '').trim() || '@oxucu';
-      const author = authorRaw.startsWith('@') ? authorRaw : `@${authorRaw}`;
-      const newReply = {
-        id: `r-${Date.now()}`,
-        parentId: document.getElementById('replyParentSelect').value || null,
-        author,
-        time: 'indi',
-        spoiler: document.getElementById('replySpoiler').checked,
-        text
-      };
-      t.replies = t.replies || [];
-      t.replies.push(newReply);
-      persistAll();
-      e.target.reset();
-      renderDrawerReplies(t);
-      renderThreads();
-      renderStats();
-      showToast('Cavab əlavə edildi.');
-    });
+    function openMeetupModal() {
+      const backdrop = document.getElementById('meetupModalBackdrop');
+      backdrop.classList.remove('hidden');
+      backdrop.classList.add('flex');
+    }
 
-    document.getElementById('composerForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const title = document.getElementById('newTitle').value.trim();
-      const body = document.getElementById('newBody').value.trim();
-      if (!title || !body) return;
-      const authorRaw = (document.getElementById('newAuthor').value || '').trim() || '@oxucu_baku';
-      const author = authorRaw.startsWith('@') ? authorRaw : `@${authorRaw}`;
-      const tags = (document.getElementById('newTags').value || '')
-        .split(',')
-        .map((s) => s.trim())
-        .filter(Boolean);
-      const newThread = {
-        id: `t-${Date.now()}`,
-        pinned: false,
-        category: document.getElementById('newCategory').value,
-        title,
-        author,
-        time: 'indi',
-        tags,
-        spoiler: document.getElementById('newSpoiler').checked,
-        votes: 1,
-        body,
-        replies: []
-      };
-      state.threads.unshift(newThread);
-      state.votedIds.push(newThread.id);
-      persistAll();
-      e.target.reset();
-      closeComposerModal();
-      setActiveView('forum', 'Hamısı');
-      renderStats();
-      showToast('Yeni mövzu dərc edildi.');
-    });
-
-    document.querySelectorAll('.sort-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.sort = btn.dataset.sort;
-        document.querySelectorAll('.sort-btn').forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle('bg-black', active);
-          b.classList.toggle('text-white', active);
-        });
-        renderThreads();
-      });
-    });
-
-    function setActiveView(viewName, catName) {
-      state.view = viewName || 'forum';
-      const threadList = document.getElementById('threadList');
-      const watchPartyView = document.getElementById('watchPartyView');
-      const meetupsView = document.getElementById('meetupsView');
-      const toolbar = document.getElementById('forumToolbar');
-
-      threadList.classList.toggle('hidden', state.view !== 'forum');
-      watchPartyView.classList.toggle('hidden', state.view !== 'watchparty');
-      meetupsView.classList.toggle('hidden', state.view !== 'meetups');
-      toolbar.classList.toggle('hidden', state.view !== 'forum');
-
-      if (state.view === 'watchparty') {
-        renderRooms();
-        renderRoomChat();
-      } else if (state.view === 'meetups') {
-        renderMeetups();
-      } else if (catName) {
-        state.category = catName;
-        renderThreads();
-      }
+    function closeMeetupModal() {
+      const backdrop = document.getElementById('meetupModalBackdrop');
+      backdrop.classList.add('hidden');
+      backdrop.classList.remove('flex');
     }
 
     // --- Watch Party / Screen Share Studio ---
@@ -1536,6 +1464,7 @@
       persistAll();
       e.target.reset();
       document.getElementById('meetupCapacity').value = '15';
+      closeMeetupModal();
       renderMeetups();
       showToast('Görüş elanı dərc edildi.');
     });
@@ -1561,6 +1490,19 @@
       });
     });
 
+    function syncViewFromHash() {
+      const hash = (window.location.hash || '').replace('#', '');
+      if (hash === 'watchparty' || hash === 'meetups') {
+        document.querySelectorAll('.cat-tab').forEach((b) => b.classList.toggle('active', b.dataset.view === hash));
+        setActiveView(hash, null, false);
+      } else {
+        document.querySelectorAll('.cat-tab').forEach((b) => b.classList.toggle('active', b.dataset.cat === state.category));
+        setActiveView('forum', state.category, false);
+      }
+    }
+
+    window.addEventListener('hashchange', syncViewFromHash);
+
     document.getElementById('searchInput').addEventListener('input', (e) => {
       state.search = e.target.value;
       renderThreads();
@@ -1574,10 +1516,15 @@
       if (e.target.id === 'composerBackdrop') closeComposerModal();
     });
 
+    document.getElementById('meetupModalBackdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'meetupModalBackdrop') closeMeetupModal();
+    });
+
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeDrawer();
         closeComposerModal();
+        closeMeetupModal();
       }
     });
 
@@ -1593,6 +1540,7 @@
     renderRooms();
     renderRoomChat();
     renderMeetups();
+    syncViewFromHash();
   </script>
 </body>
 </html>
