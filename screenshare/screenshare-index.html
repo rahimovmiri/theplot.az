@@ -1,1 +1,516 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ekran Paylaşımı — THEPLOT.AZ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <!-- Əvvəl ortaq CSS, sonra bu səhifənin öz CSS faylı -->
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="./screenshare.css" />
+  <!-- PeerJS (Canlı ekran paylaşımı üçün WebRTC) -->
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <style>
+    /* Preview və yüklənmə zamanı ağ fon problemini tam aradan qaldırmaq üçün */
+    html, body { background-color: #000000 !important; color: #ffffff !important; }
+    .nav-glass { background: rgba(255,255,255,0.96); border-bottom: 1.5px solid #000000; color: #000000; }
+    .nav-dock { display: inline-flex; align-items: center; gap: 6px; }
+    .nav-dock-link { display: inline-flex; align-items: center; padding: 8px 14px; border-radius: 9999px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: #404040; border: 1px solid transparent; }
+    .nav-dock-link.active { background: #000000; color: #ffffff; border-color: #000000; }
+  </style>
+</head>
+<body class="cinema-body bg-black text-white min-h-screen flex flex-col selection:bg-white selection:text-black">
+  <!-- Üst Menyu Barı -->
+  <header class="sticky top-0 z-30 nav-glass">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between py-3 gap-4">
+        <a href="../index.html" class="flex items-center gap-2.5 shrink-0 group">
+          <svg width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="rounded-lg border border-black transition-transform group-hover:-rotate-3">
+            <rect width="40" height="40" fill="#000000" />
+            <rect x="5" y="13" width="12" height="10" stroke="#FFFFFF" stroke-width="1.8" />
+            <rect x="23" y="13" width="12" height="10" stroke="#FFFFFF" stroke-width="1.8" />
+            <line x1="17" y1="17" x2="23" y2="17" stroke="#FFFFFF" stroke-width="1.8" />
+            <polygon points="21,6 15,18 20,18 18,34 26,20 21,20" fill="#FFFFFF" />
+          </svg>
+          <div class="hidden sm:block">
+            <div class="text-base font-black tracking-tight leading-none text-black">THEPLOT.AZ</div>
+            <div class="text-[9px] uppercase tracking-[0.2em] text-neutral-500 mt-0.5">Ekran Paylaşımı</div>
+          </div>
+        </a>
 
+        <!-- Desktop Menyu -->
+        <nav class="hidden lg:flex nav-dock" aria-label="Əsas bölmələr">
+          <a href="../index.html" class="nav-dock-link">Ana Səhifə</a>
+          <a href="../kino-serial/kino-serial-index.html" class="nav-dock-link">Kino &amp; Seriallar</a>
+          <a href="../kitab-komiks/kitab-index.html" class="nav-dock-link">Kitab &amp; Komiks</a>
+          <a href="./screenshare-index.html" class="nav-dock-link active">Ekran Paylaşımı</a>
+          <a href="../gorus/gorus-index.html" class="nav-dock-link">Görüşlər</a>
+        </nav>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="startScreenShare()" class="px-4 py-2 bg-black text-white rounded-full text-xs font-bold uppercase tracking-wider hover:bg-neutral-800 transition-colors">
+            Yayımı başlat
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobil Menyu -->
+      <nav class="lg:hidden flex items-center gap-2 overflow-x-auto pb-2.5 pt-1 border-t border-neutral-200" aria-label="Mobil menyu">
+        <a href="../index.html" class="nav-dock-link">Ana Səhifə</a>
+        <a href="../kino-serial/kino-serial-index.html" class="nav-dock-link">Kino &amp; Seriallar</a>
+        <a href="../kitab-komiks/kitab-index.html" class="nav-dock-link">Kitab &amp; Komiks</a>
+        <a href="./screenshare-index.html" class="nav-dock-link active">Ekran Paylaşımı</a>
+        <a href="../gorus/gorus-index.html" class="nav-dock-link">Görüşlər</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Əsas Studiya Bölməsi -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+      <div>
+        <div class="text-[10px] font-black uppercase tracking-[0.2em] text-neutral-400 mb-1">Cinema Hall · Zal 01</div>
+        <h1 class="text-3xl sm:text-4xl font-black tracking-tight text-white">Canlı Ekran Paylaşımı</h1>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="text-xs font-mono font-bold border border-white/30 text-white rounded-full px-3 py-1.5 bg-white/5">
+          Otaq: <span id="roomCode">PLOT-LIVE</span>
+        </span>
+        <button type="button" onclick="copyRoomLink()" class="ctrl-btn">
+          Linki kopyala
+        </button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      <!-- Sol: Minimalist Qara-Ağ Ekran -->
+      <section class="lg:col-span-8 flex flex-col gap-6">
+        <div class="cinema-hall">
+          <!-- Yalnız bəyaz ekran -->
+          <div class="stage-shell">
+            <div class="stage-screen">
+              <video id="screenVideo" autoplay playsinline muted class="hidden"></video>
+
+              <!-- Boş vəziyyət -->
+              <div id="stagePlaceholder" class="text-center px-6 py-8">
+                <button
+                  type="button"
+                  onclick="startScreenShare()"
+                  class="px-7 py-3 bg-black text-white rounded-full text-xs font-black uppercase tracking-wider hover:bg-neutral-800 transition-colors"
+                >
+                  Ekranı seç və paylaş →
+                </button>
+              </div>
+
+              <!-- Canlı status nişanı -->
+              <div id="liveOverlayBadge" class="hidden absolute top-4 left-4 stage-badge is-live">
+                <span class="live-dot"></span>
+                CANLI
+              </div>
+            </div>
+          </div>
+
+          <!-- Aşağıda Kontrol Paneli -->
+          <div class="control-bar">
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="startBtn" onclick="startScreenShare()" class="ctrl-btn primary">
+                Paylaşımı başlat
+              </button>
+              <button type="button" id="stopBtn" onclick="stopScreenShare()" class="ctrl-btn hidden">
+                Dayandır
+              </button>
+              <button type="button" onclick="toggleMute()" id="muteBtn" class="ctrl-btn">
+                Səs: Bağlı
+              </button>
+              <button type="button" onclick="toggleFullscreen()" class="ctrl-btn">
+                Tam ekran
+              </button>
+            </div>
+            <div class="text-xs font-mono text-neutral-400">
+              Zalda: <span id="viewerCount" class="text-white font-bold">1</span> nəfər
+            </div>
+          </div>
+        </div>
+
+        <!-- Planlaşdırılan Watch Party Otaqları -->
+        <div>
+          <h3 class="text-xs font-black uppercase tracking-[0.18em] border-b border-white/20 text-neutral-300 pb-2 mb-4">
+            Yaxınlaşan Film Gecələri
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="room-card">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[10px] font-black uppercase bg-white text-black px-2.5 py-0.5 rounded-full">Cümə · 20:00</span>
+                <span class="text-xs font-mono font-bold text-neutral-400">12 qatılım</span>
+              </div>
+              <h4 class="text-base font-black mb-1 text-white">Dune (1984 vs 2024) Müqayisəli Baxış</h4>
+              <p class="font-serif text-sm text-neutral-400 mb-3">Təsdiqlənmiş səhnələr üzərindən kadr-kadr təhlil.</p>
+              <button type="button" onclick="notifyRoom('Cümə 20:00 seansı yadda saxlanıldı!')" class="ctrl-btn">
+                Xatırlatma al
+              </button>
+            </div>
+            <div class="room-card">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[10px] font-bold uppercase border border-white/40 text-white px-2.5 py-0.5 rounded-full">Şənbə · 22:00</span>
+                <span class="text-xs font-mono font-bold text-neutral-400">8 qatılım</span>
+              </div>
+              <h4 class="text-base font-black mb-1 text-white">Qısa Metrajlı Azərbaycan Filmləri</h4>
+              <p class="font-serif text-sm text-neutral-400 mb-3">Baxışdan sonra sərbəst mikrofon və qısa müzakirə.</p>
+              <button type="button" onclick="notifyRoom('Şənbə 22:00 seansı yadda saxlanıldı!')" class="ctrl-btn">
+                Xatırlatma al
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sağ: Canlı Söhbət Paneli -->
+      <aside class="lg:col-span-4">
+        <div class="chat-panel">
+          <div class="px-4 py-3 border-b border-white/15 flex items-center justify-between bg-white/5">
+            <div>
+              <h3 class="text-sm font-black uppercase tracking-wider text-white">Zal Söhbəti</h3>
+              <p class="text-[11px] font-mono text-neutral-400">#cinema-zal-01</p>
+            </div>
+            <span class="text-[10px] font-black uppercase border border-white/40 text-white rounded-full px-2.5 py-0.5">Açıq</span>
+          </div>
+
+          <div id="chatMessages" class="chat-messages">
+            <div class="chat-msg system">Zala xoş gəldin! İşıqlar sönür, spoyler yazanda xəbərdarlıq et.</div>
+          </div>
+
+          <form id="chatForm" class="p-3 border-t border-white/15 bg-black flex items-center gap-2">
+            <input
+              id="chatInput"
+              type="text"
+              required
+              placeholder="Zalda mesaj yaz..."
+              class="flex-1 px-3.5 py-2 text-sm border border-white/25 bg-[#141414] text-white placeholder:text-neutral-500 rounded-full focus:outline-none focus:border-white"
+            />
+            <button type="submit" class="px-4 py-2 bg-white text-black rounded-full text-xs font-black uppercase tracking-wider hover:bg-neutral-200">
+              Göndər
+            </button>
+          </form>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="border-t border-white/15 bg-black mt-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-neutral-400">
+      <div><strong class="text-white font-black">THEPLOT.AZ</strong> — Kino və kitab icması.</div>
+      <div class="flex items-center gap-4 font-mono font-bold">
+        <a href="https://t.me/theplotaz" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-white">Telegram</a>
+        <a href="https://instagram.com/theplotaz" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-white">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="fixed bottom-5 right-5 z-50 bg-black text-white rounded-full px-4 py-2.5 text-xs font-bold border border-white/20"></div>
+
+  <script>
+    const videoEl = document.getElementById('screenVideo');
+    const placeholderEl = document.getElementById('stagePlaceholder');
+    const liveBadgeEl = document.getElementById('liveOverlayBadge');
+    const startBtn = document.getElementById('startBtn');
+    const stopBtn = document.getElementById('stopBtn');
+    const muteBtn = document.getElementById('muteBtn');
+    const chatMessages = document.getElementById('chatMessages');
+    let activeStream = null;
+    let peer = null;
+    let activeCalls = [];
+    let toastTimer;
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    function addSystemMessage(text) {
+      const div = document.createElement('div');
+      div.className = 'chat-msg system';
+      div.textContent = text;
+      chatMessages.appendChild(div);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    // PeerJS ilə otağa izləyici kimi qoşulma (Host yayım başlayanda)
+    function initViewerPeer(hostPeerId) {
+      try {
+        if (peer) peer.destroy();
+        peer = new Peer();
+        peer.on('call', (call) => {
+          call.answer();
+          call.on('stream', (remoteStream) => {
+            videoEl.srcObject = remoteStream;
+            videoEl.classList.remove('hidden');
+            placeholderEl.classList.add('hidden');
+            liveBadgeEl.classList.remove('hidden');
+          });
+        });
+        peer.on('open', () => {
+          if (hostPeerId && window.notifyHostReady) {
+            window.notifyHostReady(peer.id);
+          }
+        });
+      } catch (e) {
+        console.warn('PeerJS viewer error:', e);
+      }
+    }
+
+    async function startScreenShare() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
+        return showToast('Brauzeriniz ekran paylaşımını dəstəkləmir.');
+      }
+      try {
+        activeStream = await navigator.mediaDevices.getDisplayMedia({
+          video: { cursor: 'always' },
+          audio: true
+        });
+        videoEl.srcObject = activeStream;
+        videoEl.classList.remove('hidden');
+        placeholderEl.classList.add('hidden');
+        liveBadgeEl.classList.remove('hidden');
+        startBtn.classList.add('hidden');
+        stopBtn.classList.remove('hidden');
+
+        // PeerJS Host yarat
+        if (peer) peer.destroy();
+        peer = new Peer('THEPLOT-HOST-' + Date.now());
+        peer.on('open', (id) => {
+          if (window.setFirebaseLiveState) {
+            window.setFirebaseLiveState(true, id);
+          }
+        });
+
+        // Yeni izləyici qoşulanda yayıma qoş
+        window.callViewerPeer = (viewerPeerId) => {
+          if (!activeStream || !peer || !viewerPeerId) return;
+          const call = peer.call(viewerPeerId, activeStream);
+          if (call) activeCalls.push(call);
+        };
+
+        activeStream.getVideoTracks()[0].addEventListener('ended', stopScreenShare);
+        addSystemMessage('Canlı ekran paylaşımı başladı.');
+        showToast('Canlı ekran paylaşımı aktivdir!');
+      } catch (err) {
+        showToast('Paylaşım ləğv edildi.');
+      }
+    }
+
+    function stopScreenShare() {
+      if (activeStream) {
+        activeStream.getTracks().forEach((track) => track.stop());
+        activeStream = null;
+      }
+      activeCalls.forEach((c) => c.close());
+      activeCalls = [];
+      if (window.setFirebaseLiveState) {
+        window.setFirebaseLiveState(false, null);
+      }
+      videoEl.srcObject = null;
+      videoEl.classList.add('hidden');
+      placeholderEl.classList.remove('hidden');
+      liveBadgeEl.classList.add('hidden');
+      startBtn.classList.remove('hidden');
+      stopBtn.classList.add('hidden');
+      addSystemMessage('Ekran paylaşımı dayandırıldı.');
+    }
+
+    function toggleMute() {
+      videoEl.muted = !videoEl.muted;
+      muteBtn.textContent = `Səs: ${videoEl.muted ? 'Bağlı' : 'Açıq'}`;
+    }
+
+    function toggleFullscreen() {
+      const shell = document.querySelector('.stage-shell');
+      if (!document.fullscreenElement) {
+        shell.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.();
+      }
+    }
+
+    function copyRoomLink() {
+      const url = window.location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => {
+          showToast('Otaq linki kopyalandı!');
+        }).catch(() => fallbackCopy(url));
+      } else {
+        fallbackCopy(url);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const input = document.createElement('input');
+      input.value = text;
+      document.body.appendChild(input);
+      input.select();
+      try {
+        document.execCommand('copy');
+        showToast('Otaq linki kopyalandı!');
+      } catch (e) {
+        showToast('Link kopyalana bilmədi.');
+      }
+      document.body.removeChild(input);
+    }
+
+    function notifyRoom(msg) {
+      showToast(msg);
+    }
+
+    window.renderChatMessage = function(authorText, bodyText, isSystem = false) {
+      if (isSystem) {
+        addSystemMessage(bodyText);
+        return;
+      }
+      const wrap = document.createElement('div');
+      wrap.className = 'chat-msg';
+      const author = document.createElement('div');
+      author.className = 'text-[11px] font-mono font-bold mb-0.5 text-white';
+      author.textContent = authorText || '@qonaq';
+      const body = document.createElement('div');
+      body.className = 'text-sm text-neutral-300';
+      body.textContent = bodyText;
+      wrap.appendChild(author);
+      wrap.appendChild(body);
+      chatMessages.appendChild(wrap);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    };
+
+    window.initViewerPeer = initViewerPeer;
+  </script>
+
+  <!-- Firebase Realtime Database (Canlı Chat + Real İzləyici Sayı + PeerJS Siqnalı) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import {
+      getDatabase,
+      ref,
+      push,
+      onChildAdded,
+      set,
+      onValue,
+      onDisconnect,
+      remove
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCyipZgrJJWpcpXOtuYfVhfOO9NSIdtB9g",
+      authDomain: "theplotaz.firebaseapp.com",
+      databaseURL: "https://theplotaz-default-rtdb.firebaseio.com",
+      projectId: "theplotaz",
+      storageBucket: "theplotaz.firebasestorage.app",
+      messagingSenderId: "925253027384",
+      appId: "1:925253027384:web:af326875f6c91ecd46c8cd",
+      measurementId: "G-59ZV42RZMF"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    const ROOM_ID = "zal-01";
+    const messagesRef = ref(db, `rooms/${ROOM_ID}/messages`);
+    const presenceRef = ref(db, `rooms/${ROOM_ID}/presence`);
+    const liveRef = ref(db, `rooms/${ROOM_ID}/live`);
+    const viewersPeerRef = ref(db, `rooms/${ROOM_ID}/viewerPeers`);
+
+    let myUser = "@qonaq_" + Math.floor(100 + Math.random() * 900);
+    try {
+      const saved = JSON.parse(localStorage.getItem("theplotaz_forum_state_v1") || "{}");
+      if (saved?.currentUser?.username) myUser = saved.currentUser.username;
+    } catch (e) {}
+
+    // 1. Real İzləyici Sayı (Presence)
+    const myPresenceRef = push(presenceRef);
+    set(myPresenceRef, { user: myUser, joinedAt: Date.now() });
+    onDisconnect(myPresenceRef).remove();
+
+    onValue(presenceRef, (snapshot) => {
+      const count = snapshot.exists() ? Object.keys(snapshot.val()).length : 1;
+      const viewerEl = document.getElementById("viewerCount");
+      if (viewerEl) viewerEl.textContent = count;
+    });
+
+    // 2. Real-vaxt Chat Mesajlarını Oxuma
+    const chatBox = document.getElementById("chatMessages");
+    chatBox.innerHTML = "";
+    window.renderChatMessage("", "Canlı zal söhbətinə xoş gəldin!", true);
+
+    onChildAdded(messagesRef, (snapshot) => {
+      const msg = snapshot.val();
+      if (msg && msg.text) {
+        window.renderChatMessage(msg.author || "@qonaq", msg.text, false);
+      }
+    });
+
+    // 3. Chat Mesajı Göndərmə
+    document.getElementById("chatForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("chatInput");
+      const text = input.value.trim();
+      if (!text) return;
+
+      push(messagesRef, {
+        author: myUser,
+        text: text,
+        timestamp: Date.now()
+      });
+      input.value = "";
+    });
+
+    // 4. Canlı Yayım Statusu və PeerJS Siqnalı
+    window.setFirebaseLiveState = (isLive, hostPeerId) => {
+      if (isLive) {
+        set(liveRef, { active: true, hostPeerId, startedAt: Date.now() });
+        onDisconnect(liveRef).remove();
+      } else {
+        remove(liveRef);
+        remove(viewersPeerRef);
+      }
+    };
+
+    window.notifyHostReady = (viewerPeerId) => {
+      const vp = push(viewersPeerRef);
+      set(vp, { peerId: viewerPeerId });
+      onDisconnect(vp).remove();
+    };
+
+    onValue(liveRef, (snapshot) => {
+      const data = snapshot.val();
+      if (data && data.active && data.hostPeerId && !window.callViewerPeer) {
+        window.initViewerPeer(data.hostPeerId);
+      }
+    });
+
+    onChildAdded(viewersPeerRef, (snapshot) => {
+      const data = snapshot.val();
+      if (data && data.peerId && window.callViewerPeer) {
+        window.callViewerPeer(data.peerId);
+      }
+    });
+  </script>
+</body>
+</html>
